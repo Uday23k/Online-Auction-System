@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Online Auction System</title>
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS (bundle includes Popper.js) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+ <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+<!-- Optional JavaScript; choose one of the two! -->
+<!-- Option 1: Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+<!-- jQuery library -->
+<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+
+  <!-- Option 2: Separate Popper and Bootstrap JS -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js" integrity="sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB" crossorigin="anonymous"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js" integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13" crossorigin="anonymous"></script> -->
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar {
+    background-color: transparent;
+    color: black;
+    padding: 10px;
+    text-align: center;
+    border: none;
+  }
+
+  .navbar-brand {
+    color: black !important;
+    
+    font-size:xx-large;
+  }
+
+  .login-container {
+    background-image: url('/media/home.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 830px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .login-message {
+    color: black;
+    font-size: 24px;
+    margin-bottom: 50px;
+    padding-top: 20px; /* Adjusted padding-top value */
+  }
+
+  .login-button {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .login-button:hover {
+    background-color: #bd2130;
+  }
+</style>
+
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg ">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" style="color: black; font-style: italic; font-weight: bold;">Online Auction System</a>
+    
+    <!-- Add a button for mobile responsiveness -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto nav-tabs">
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="{% url 'home'%}" style="color: black;font-size:larger;font-style: oblique;">Home</a>
+        </li>
+        {% if request.session.type_id == 'User' %}
+          <li class="nav-item">
+        <a class="nav-link" href="{% url 'profile'%}" style="color: black;font-size: larger; font-style: oblique;">Profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'Auctions'%}" style="color: black;font-size: larger; font-style: oblique;">Auctions</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'My_Application'%}" style="color: black;font-size:larger; font-style: oblique;">My Application</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'My_Auctions'%}" style="color: black;font-size: larger; font-style: oblique;">My Auctions</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'change_password'%}" style="color: black;font-size: larger; font-style: oblique;">Change Password</a>
+      </li>
+       <li class="nav-item">
+        <a class="nav-link" href="{% url 'Give_Feedback'%}" style="color: black;font-size: larger; font-style: oblique;">Share you Feedback</a>
+      </li>
+        {% endif %}
+      </ul>
+
+      {% if request.session.login == 'Yes' %}
+       <ul class="navbar-nav ms-auto">
+      {% if  request.session.type_id == 'Admin' %}
+      <li class="nav-item"><a class="nav-link" style="color: black;">Hi, {{request.session.UserType}}</a></li>
+      {% else %}
+      <li class="nav-item"><a class="nav-link" style="color: black;">Hi, {{request.session.UserType}}</a></li>
+      {% endif %}
+      <li class="nav-item"><a class="nav-link" href="{% url 'Logout'%}" style="color: black;">LogOut</a></li>
+    </ul>
+    {% else %}
+    <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" style="color: black;" href="{% url 'login'%}">Login</a>
+          </li>
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+
+
+   {% block content %}
+
+    {% endblock %}
+
+
+
+
+
+<footer style="background-color: #333; color: #fff; padding: 20px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4>About Us</h4>
+                <p>Welcome to Online Auction System, your go-to platform for exciting auctions and amazing deals. Join us today!</p>
+            </div>
+            <div class="col-md-4">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'Auctions' %}">Auctions</a></li>
+                    
+                    <li>
+    <a href="{% if request.session.type_id == 'User' %}{% url 'My_Application' %}{% else %}#" onclick="alert('Please log in to access My Application.'); return false;{% endif %}">
+        My Application
+    </a>
+</li>
+                    <li><a href="{% url 'home' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h4>Contact Us</h4>
+                <p>Email: info@onlineauction.com</p>
+                <p>Phone: +1 (123) 456-7890</p>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-12 text-center">
+                <p>&copy; 2023 Online Auction System. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+</body>
+</html>

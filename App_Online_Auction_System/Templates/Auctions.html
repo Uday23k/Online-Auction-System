@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags %}  
+                <script>alert("{{ message }}")</script>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <div style="background: url(/media/.jpeg); background-repeat:no-repeat;background-size:cover; color: black; height:1000px; width: 100%;">
+        <div class="container mt-5">
+            <h1 class="text-center mb-4" style="color:black;">Ongoing Auctions</h1>
+
+            {% if ongoing_auctions or upcoming_auctions %}
+                <div class="row">
+                    {% for auction in ongoing_auctions %}
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <img src="{{ auction.image.url }}" class="card-img-top" alt="{{ auction.name }}" height="250px">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="card-title">{{ auction.name }}</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">
+                                        <strong>Product ID:</strong> {{ auction.id }}<br>
+                                        <strong>Start Time:</strong> {{ auction.start_time }}<br>
+                                        <strong>End Time:</strong> {{ auction.end_time }}<br>
+                                        <strong>Countdown:</strong> <span id="countdown_{{ auction.id }}"></span><br>
+                                        <strong>Minimum Bid:</strong> ${{ auction.minimum_bid }}<br>
+                                    </p>
+                                   <a href="{% if request.session.type_id == 'User' %}{% url 'view_auction_details' auction.id %}{% else %}#" onclick="alert('Please log in to access auction details.'); return false;{% endif %}" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            // Countdown timer for auction {{ auction.id }}
+                            var countdownElement{{ auction.id }} = document.getElementById('countdown_{{ auction.id }}');
+                            var endTime{{ auction.id }} = new Date('{{ auction.end_time|date:"Y-m-d\TH:i:s" }}').getTime();
+
+                            function updateCountdown{{ auction.id }}() {
+                                var now = new Date().getTime();
+                                var distance = endTime{{ auction.id }} - now;
+
+                                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                countdownElement{{ auction.id }}.innerHTML = 'Time Left: ' + days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's';
+
+                                if (distance < 0) {
+                                    countdownElement{{ auction.id }}.innerHTML = 'Auction Ended';
+                                }
+                            }
+
+                            // Update countdown every second
+                            setInterval(updateCountdown{{ auction.id }}, 1000);
+
+                            // Initial update
+                            updateCountdown{{ auction.id }}();
+                        </script>
+                    {% endfor %}
+                </div>
+                 <div class="container mt-5">
+    <h1 class="text-center mb-4" style="color:black;">Upcoming Auctions</h1>
+
+    <div class="row"> <!-- Add this opening div tag -->
+        {% for auction in upcoming_auctions %}
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <img src="{{ auction.image.url }}" class="card-img-top" alt="{{ auction.name }}" height="250px">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="card-title">{{ auction.name }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <strong>Product ID:</strong> {{ auction.id }}<br>
+                            <strong>Start Time:</strong> {{ auction.start_time }}<br>
+                            <strong>End Time:</strong> {{ auction.end_time }}<br>
+                            <strong>Countdown:</strong> <span id="countdown_start_{{ auction.id }}"></span><br>
+                            <strong>Minimum Bid:</strong> ${{ auction.minimum_bid }}<br>
+                        </p>
+                    <a href="{% if request.session.type_id == 'User' %}{% url 'view_auction_details' auction.id %}{% else %}#" onclick="alert('Please log in to access auction details.'); return false;{% endif %}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                // Countdown timer for upcoming auction {{ auction.id }}
+                var countdownElementStart{{ auction.id }} = document.getElementById('countdown_start_{{ auction.id }}');
+                var startTime{{ auction.id }} = new Date('{{ auction.start_time|date:"Y-m-d\TH:i:s" }}').getTime();
+
+                function updateCountdownStart{{ auction.id }}() {
+                    var now = new Date().getTime();
+                    var distance = startTime{{ auction.id }} - now;
+
+                    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    countdownElementStart{{ auction.id }}.innerHTML = 'Starts In: ' + days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's';
+
+                    if (distance < 0) {
+                        countdownElementStart{{ auction.id }}.innerHTML = 'Auction Started';
+                    }
+                }
+
+                // Update countdown every second
+                setInterval(updateCountdownStart{{ auction.id }}, 1000);
+
+                // Initial update
+                updateCountdownStart{{ auction.id }}();
+            </script>
+        {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center">No ongoing or upcoming auctions at the moment.</p>
+            {% endif %}
+        </div>
+    </div>
+
+  {% if previous_auctions %}
+    <div class="container mt-5">
+        <h1 class="text-center mb-4" style="color:black;">Previous Auctions</h1>
+
+        <div class="row">
+            {% for auction_with_winner in previous_auctions %}
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <img src="{{ auction_with_winner.auction.image.url }}" class="card-img-top" alt="{{ auction_with_winner.auction.name }}" height="250px">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="card-title">{{ auction_with_winner.auction.name }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">
+                                    <strong>Product ID:</strong> {{ auction_with_winner.auction.id }}<br>
+                                    <strong>Start Time:</strong> {{ auction_with_winner.auction.start_time }}<br>
+                                    <strong>End Time:</strong> {{ auction_with_winner.auction.end_time }}<br>
+                                    <strong>Minimum Bid:</strong> ${{ auction_with_winner.auction.minimum_bid }}<br>
+
+                                    {% if auction_with_winner.winner_info %}
+                            <p class="card-text">
+                                <strong>Winner:</strong> {{ auction_with_winner.winner_info.winner_username }}<br>
+                                <strong>Winning Amount:</strong> ${{ auction_with_winner.winner_info.winning_amount }}<br>
+                            </p>
+                        {% else %}
+                        <br>
+                            <p class="card-text">
+                                <strong>No Winner</strong><br>
+                            </p>
+                        {% endif %}                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+{% endblock %}

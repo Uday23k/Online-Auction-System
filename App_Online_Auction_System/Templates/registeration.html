@@ -1,0 +1,78 @@
+{% extends 'base.html'%}
+    {% block content%}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+<div style="background: url(/media/home.jpg); background-repeat:no-repeat;background-size:cover; color: white; height:600px; width: 100%; padding: 20px;">
+    <br>
+<h3 align="center" style="color:orangered;"><u>Register here!</u></h3>
+<br>
+<div class="container" style="background:rgb(137, 207, 240);width:50%;">
+    <form class="form-signin" action="/registeration/" method="POST">
+                {% csrf_token %}
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+           <img class="card-img-top"src="/media/bg.png" name="images" alt="Card image" style="height: 200px;width:100%;">
+            </div>
+        </div><br>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="floatingInput" name="fname" placeholder="Enter first name">
+                <label for="floatingInput" style="color:orangered;">First Name:</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="text" class="form-control" id="floatingPassword" placeholder="Enter last name" name="lname">
+                <label for="floatingPassword" style="color:orangered">Last Name:</label>
+            </div>
+        </div>
+    </div>
+  
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control" id="floatingInput" placeholder="Enter Contact Number" name="phone">
+                <label for="floatingInput" style="color:orangered">Contact Number:</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="email" class="form-control" id="floatingPassword" placeholder="example@gmail.com" name="Eid">
+                <label for="floatingPassword" style="color:orangered">Email Address:</label>
+            </div>
+        </div>
+    </div>
+  
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="floatingInput" placeholder="Enter Username" name="uname">
+                <label for="floatingInput" style="color:orangered">Create Username:</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="password" class="form-control" id="floatingPassword" placeholder="example@gmail.com" name="pwd">
+                <label for="floatingPassword" style="color:orangered">Create Password:</label>
+            </div>
+        </div>
+    </div>
+   
+   <div class="row">
+        <div class="col-md-12">
+        <center><input type="submit" class="btn btn-outline-danger" value="Register"></center>
+        </div>
+    </div>
+    <br>
+</div>
+</div>  
+
+<br>
+
+    {% endblock%}

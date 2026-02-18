@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+        {% endfor %}
+    {% endif %}
+
+   <div style="background: url(/media/home.jpg); background-repeat:no-repeat;background-size:cover; color: white; height:600px; width: 100%; padding: 20px;">
+        <center>
+            <center>
+                <center><h1 style="color: black;">Products</h1></center>
+                <div style="padding-left: 1240px;">
+                    <a href="/Add_Products/" class="btn btn-warning">ADD PRODUCTS</a>
+                </div>
+                <div class="container">
+                    <table class="table table-hover" style="background-color: transparent;">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Product Category</th>
+                                <th>Product Description</th>
+                                <th colspan="2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                                <tr>
+                                    <td>{{ i.id }}</td>
+                                    <td>{{ i.name }}</td>
+                                    <td>{{ i.category }}</td>
+                                    <td>{{ i.description }}</td>
+                                    <td>
+                                        <input type="button" class="btn btn-success"
+                                               data-id="{{ i.id }}"
+                                               data-image="{{ i.image.url }}"
+                                               data-start-time="{{ i.start_time }}"
+                                               data-end-time="{{ i.end_time }}"
+                                               data-seller="{{ i.seller.username }}"
+                                               data-description="{{ i.description }}"
+                                               data-name="{{ i.name }}"
+                                               data-category="{{ i.category }}"
+                                               data-minimum-bid="{{ i.minimum_bid }}"
+                                               data-status="{{ i.status }}" value="Update" onclick="UpdateItem(this)">
+                                    </td>
+                                    <td>
+                                        <input type="button" class="btn btn-danger"
+                                                data-id="{{ i.id }}" value="Delete" onclick="delete_modal(this)">
+                                    </td>
+                                      <td>
+    <a href="{% url 'view_bids' i.id %}" class="btn btn-info">View Bids</a>
+</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </center>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="/delete_product/" enctype="multipart/form-data">
+    {% csrf_token %}
+                Are you sure you want to delete this item?
+                <input type="text" name="id" id="modalId" class="form-control" readonly>
+               
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <input type="submit" class="btn btn-danger" class="form-control" value="Delete">
+
+            </div>
+        </div>
+    </form>
+    </div>
+</div>
+</div>
+</div>
+ <!-- Update Medicine Modal -->
+<!-- Update Item Modal -->
+<div class="modal fade" id="updateItemModal" tabindex="-1" aria-labelledby="updateItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateItemModalLabel">Update Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="/update_item/" enctype="multipart/form-data">
+                    {% csrf_token %}
+                   <div class="mb-3">
+    <label for="modalId" class="form-label">Item ID:</label>
+    <input type="text" name="updatemodalId" id="updatemodalId" class="form-control">
+</div>
+
+                    <div class="mb-3">
+                        <label for="modalImage" class="form-label">Image:</label>
+                        <input type="text" name="image" id="modalImage" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalStartTime" class="form-label">Start Time:</label>
+                        <input type="text" name="start_time" id="modalStartTime" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalEndTime" class="form-label">End Time:</label>
+                        <input type="text" name="end_time" id="modalEndTime" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalSeller" class="form-label">Seller:</label>
+                        <input type="text" name="seller" id="modalSeller" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalDescription" class="form-label">Description:</label>
+                        <textarea name="description" id="modalDescription" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalName" class="form-label">Name:</label>
+                        <input type="text" name="name" id="modalName" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalCategory" class="form-label">Category:</label>
+                        <input type="text" name="category" id="modalCategory" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalMinimumBid" class="form-label">Minimum Bid:</label>
+                        <input type="text" name="minimum_bid" id="modalMinimumBid" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalStatus" class="form-label">Status:</label>
+                        <input type="text" name="status" id="modalStatus" class="form-control">
+                    </div>
+                   <div class="mb-3">
+    <label for="modalItemImage" class="form-label">Item Image:</label>
+    <img id="existingItemImage" src="{% if i.image %}{{ i.image.url }}{% endif %}" alt="Existing Item Image" style="max-width: 100%;">
+    <input type="file" name="item_image" id="modalItemImage" class="form-control" accept="image/*" onchange="previewImage(this)">
+</div>
+                    <div class="modal-footer">
+                        <input type="hidden" name="id" id="modalItemId">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+    
+</div>
+<br>
+<script type="text/javascript">
+
+function UpdateItem(button) {
+    var updatemodalId = document.getElementById("updatemodalId");
+    var modalImage = document.getElementById("modalImage");
+    var modalStartTime = document.getElementById("modalStartTime");
+    var modalEndTime = document.getElementById("modalEndTime");
+    var modalSeller = document.getElementById("modalSeller");
+    var modalDescription = document.getElementById("modalDescription");
+    var modalName = document.getElementById("modalName");
+    var modalCategory = document.getElementById("modalCategory");
+    var modalMinimumBid = document.getElementById("modalMinimumBid");
+    var modalStatus = document.getElementById("modalStatus");
+    var modalItemImage = document.getElementById("modalItemImage");
+    var existingItemImage = document.getElementById("existingItemImage");
+
+    // Get the Item data from the data attributes
+    var id = button.getAttribute("data-id");
+    var image = button.getAttribute("data-image");
+    var startTime = button.getAttribute("data-start-time");
+    var endTime = button.getAttribute("data-end-time");
+    var seller = button.getAttribute("data-seller");
+    var description = button.getAttribute("data-description");
+    var name = button.getAttribute("data-name");
+    var category = button.getAttribute("data-category");
+    var minimumBid = button.getAttribute("data-minimum-bid");
+    var status = button.getAttribute("data-status");
+
+    // Populate the input fields in the modal
+    updatemodalId.value = id;
+    modalImage.value = image;
+    modalStartTime.value = startTime;
+    modalEndTime.value = endTime;
+    modalSeller.value = seller;
+    modalDescription.value = description;
+    modalName.value = name;
+    modalCategory.value = category;
+    modalMinimumBid.value = minimumBid;
+    modalStatus.value = status;
+    modalItemImage.removeAttribute("disabled"); // Re-enable the input field
+    modalItemImage.value = ""; // Clear any previous selection
+
+    // Set the existing image source
+    existingItemImage.src = image;
+    alert(modalId.value);
+
+    // Open the modal
+    var updateItemModal = new bootstrap.Modal(document.getElementById("updateItemModal"));
+    updateItemModal.show();
+}
+
+function previewImage(input) {
+    var existingItemImage = document.getElementById("existingItemImage");
+
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            existingItemImage.src = e.target.result;
+        };
+
+        reader.readAsDataURL(input.files[0]);
+    } else {
+        existingItemImage.src = ""; // Clear the existing image if no new image is selected
+    }
+}
+function delete_modal(button){
+
+    var modalId = document.getElementById("modalId");
+    var id = button.getAttribute("data-id");
+    console.log(id);
+    modalId.value = id;
+
+     // Open the modal
+    var deleteModal = new bootstrap.Modal(document.getElementById("deleteModal"));
+    deleteModal.show();
+
+}
+</script>
+   </div>
+    {% endblock%}

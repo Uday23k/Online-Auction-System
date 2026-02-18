@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% if messages %}
+    {% for message in messages %}
+      {% if message.tags %}
+        <script>alert("{{ message }}")</script>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+
+  <div class="login-container">
+    <div class="login-message">
+      <h1>Welcome to Online Auction System</h1>
+      <p>Discover a world of exciting auctions and incredible deals!</p>
+    </div>
+
+    <a href="{% url 'Auctions' %}" class="login-button">Explore Auctions</a>
+  </div>
+
+  <!-- Featured Auctions Section -->
+  <section id="featured-auctions">
+       <h1 class="text-center mb-4" style="color:black;">Ongoing Auctions</h1>
+  {% if ongoing_auctions or upcoming_auctions %}
+                <div class="row">
+                    {% for auction in ongoing_auctions %}
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <img src="{{ auction.image.url }}" class="card-img-top" alt="{{ auction.name }}" height="250px">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="card-title">{{ auction.name }}</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">
+                                        <strong>Product ID:</strong> {{ auction.id }}<br>
+                                        <strong>Start Time:</strong> {{ auction.start_time }}<br>
+                                        <strong>End Time:</strong> {{ auction.end_time }}<br>
+                                        <strong>Countdown:</strong> <span id="countdown_{{ auction.id }}"></span><br>
+                                        <strong>Minimum Bid:</strong> ${{ auction.minimum_bid }}<br>
+                                    </p>
+                                   <a href="{% if request.session.type_id == 'User' %}{% url 'view_auction_details' auction.id %}{% else %}#" onclick="alert('Please log in to access auction details.'); return false;{% endif %}" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            // Countdown timer for auction {{ auction.id }}
+                            var countdownElement{{ auction.id }} = document.getElementById('countdown_{{ auction.id }}');
+                            var endTime{{ auction.id }} = new Date('{{ auction.end_time|date:"Y-m-d\TH:i:s" }}').getTime();
+
+                            function updateCountdown{{ auction.id }}() {
+                                var now = new Date().getTime();
+                                var distance = endTime{{ auction.id }} - now;
+
+                                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                countdownElement{{ auction.id }}.innerHTML = 'Time Left: ' + days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's';
+
+                                if (distance < 0) {
+                                    countdownElement{{ auction.id }}.innerHTML = 'Auction Ended';
+                                }
+                            }
+
+                            // Update countdown every second
+                            setInterval(updateCountdown{{ auction.id }}, 1000);
+
+                            // Initial update
+                            updateCountdown{{ auction.id }}();
+                        </script>
+                    {% endfor %}
+                </div>
+ {% endif %}
+        <!-- Repeat the above block for other featured auctions -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">How It Works</h2>
+      <div class="row">
+        <!-- Step 1 -->
+        <div class="col-md-4">
+          <h4>Step 1</h4>
+          <p>Explore available auctions and find items you love.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="col-md-4">
+          <h4>Step 2</h4>
+          <p>Place your bids and compete with other users.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="col-md-4">
+          <h4>Step 3</h4>
+          <p>Win auctions and get amazing deals on your favorite items.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Testimonials Section -->
+<section id="testimonials">
+    <div class="container">
+        <h2 class="text-center mb-4">What Our Users Say</h2>
+        <div class="row">
+            <!-- User Testimonials -->
+            {% for feedback in user_feedback %}
+                {% if feedback.Feedback_text.strip %}
+                    <div class="col-md-4">
+                        <blockquote class="blockquote">
+                            <p class="mb-0">"{{ feedback.Feedback_text }}"</p>
+                            <footer class="blockquote-footer">{{ feedback.user.username }}</footer>
+                        </blockquote>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+<
+
+</body>
+</html>
+
+{% endblock %}

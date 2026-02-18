@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <div style="background: url(/media/home.jpg); background-repeat:no-repeat;background-size:cover; color: white; height:600px; width: 100;">
+
+        <br>
+        <br>
+              <br>
+        <br>
+        <form class="form-signin" action="{% url 'profile' %}" method="POST">
+            {% csrf_token %}
+
+            {% for user in data %}
+                <div class="container" style="background:white;width:50%;height: 400px;">
+                    <h3 align="center" style="color:blue;"><u>Edit Profile</u></h3>
+                    <!-- Include a hidden input for the user ID if needed -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="user_id" name="user_id" placeholder="Enter first name" value="{{ user.id }}" readonly>
+                                <label for="fname" style="color:blue;">User Id:</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="fname" name="fname" placeholder="Enter first name" value="{{ user.first_name }}">
+                                <label for="fname" style="color:blue;">First Name:</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="lname" placeholder="Enter last name" name="lname" value="{{ user.last_name }}">
+                                <label for="lname" style="color:blue;">Last Name:</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Enter first name" value="{{ user.email }}">
+                                <label for="fname" style="color:blue;">Email Address:</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="contact_number" placeholder="Enter last name" name="contact_number" value="{{ user.contact_number }}">
+                                <label for="lname" style="color:blue;">Contact Number:</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="username" placeholder="Enter username" name="username" value="{{ user.username }}">
+                                <label for="username" style="color:blue;">Username:</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="password" class="form-control" id="password" placeholder="Enter password" name="password" value="{{ user.password }}">
+                                <label for="password" style="color:blue;">Password:</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <center><input type="submit" class="btn btn-outline-primary" value="Save Changes"></center>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </form>
+        <br>
+    </div>
+</div>
+{% endblock %}

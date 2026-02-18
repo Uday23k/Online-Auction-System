@@ -1,0 +1,45 @@
+{% extends 'base.html'%}
+{% block content%}
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags %}  
+            <script>alert("{{ message }}")</script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% load static %}
+
+
+  <div class="login-container">
+    <div class="container" style="background:white;width:50%;margin-top:50px;">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded">
+            <h3 style="text-align: center;">Give Feedback</h3> 
+            <hr>
+            <form method="POST" action="/Give_Feedback/" enctype="multipart/form-data" style="padding:25px;">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-12">
+                        <label for="fname">Give your feedback here</label>
+                        <textarea class="form-control" name="query"></textarea>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12" style="display: flex;justify-content: center;">
+                        <input class="btn btn-secondary" type="submit" name="submit">
+                    </div>
+                </div>
+                <br>
+            </form>
+            {% if feedback %}
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <p>{{ feedback }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+  </div>
+{% endblock %}
